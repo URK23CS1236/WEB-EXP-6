@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Budget Calculator</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+    h2 { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Budget Calculator</h2>
+    <input type="number" id="income" placeholder="Enter Monthly Income"><br>
+    <input type="number" id="expenses" placeholder="Enter Total Expenses"><br>
+    <button id="calculate">Calculate Balance</button>
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#calculate").click(function() {
+        var income = parseFloat($("#income").val());
+        var expenses = parseFloat($("#expenses").val());
+        if(isNaN(income) || isNaN(expenses)) {
+          $("#result").text("Please enter valid numbers!");
+          return;
+        }
+        var balance = income - expenses;
+        if(balance >= 0)
+          $("#result").html("You have a <b>surplus</b> of ₹" + balance.toFixed(2));
+        else
+          $("#result").html("You have a <b>deficit</b> of ₹" + Math.abs(balance).toFixed(2));
+      });
+    });
+  </script>
+</body>
+</html>
